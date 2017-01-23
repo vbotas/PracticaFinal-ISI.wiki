@@ -5,6 +5,7 @@ Creados los ficheros de trabajo, se empiezan a introducir los test que se encont
 
 ***
 #DISEÑO FUNCIONES
+
 ***
 # REGLAS CARCASSONNE
 
