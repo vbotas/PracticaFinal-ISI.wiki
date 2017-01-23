@@ -20,9 +20,7 @@ Clase para reprentar una partida real, los métodos diseñados son:
 - ___inicializar___: Método para inicializar todos los elementos de la partida, se llamará a todos los métodos anteriores para inicializar cada atributo.
 	+ *turno*: Al iniciar la partida se iguala a "1".
 	+ *jugadores*: Se llama al método **inicializar_jugadores**, quedando en la baraja las piezas que aún se pueden jugar.
-	+ *baraja*: Llama al método **inicializar_baraja**, justo después se ejecutará el siguiente método importado de la librería "random", para aleatorizar la baraja:
-		:::python
-		random.shuffle(self.baraja)
+	+ *baraja*: Llama al método **inicializar_baraja**, justo después se ejecutará `random.shuffle(self.baraja)` método importado de la librería "random", para aleatorizar la baraja.
 
 ***
 # REGLAS CARCASSONNE
