@@ -4,10 +4,7 @@ Creados los ficheros de trabajo, se empiezan a introducir los test que se encont
 ![Logo Carcassonne](http://gamefindr.co/wp-content/uploads/2015/03/LOGO-CARCASSONNE-1280x420.jpg "Logo Carcassonne")
 
 ***
-- - - 
-- - - 
-___
-___
+#DISEÑO FUNCIONES
 ***
 # REGLAS CARCASSONNE
 
