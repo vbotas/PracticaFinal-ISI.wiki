@@ -1,8 +1,13 @@
 ####Actualización - 1
 Creados los ficheros de trabajo, se empiezan a introducir los test que se encontrarán en el fichero "carcassone_test.py" y el código necesario para que pasen en el fichero "carcassonne.py".
-***
+
 ![Logo Carcassonne](http://gamefindr.co/wp-content/uploads/2015/03/LOGO-CARCASSONNE-1280x420.jpg "Logo Carcassonne")
 
+***
+- - - 
+- - - 
+___
+___
 ***
 # REGLAS CARCASSONNE
 
