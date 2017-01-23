@@ -4,7 +4,21 @@ Creados los ficheros de trabajo, se empiezan a introducir los test que se encont
 ![Logo Carcassonne](http://gamefindr.co/wp-content/uploads/2015/03/LOGO-CARCASSONNE-1280x420.jpg "Logo Carcassonne")
 
 ***
-#DISEÑO FUNCIONES
+# CRITERIOS DE DISEÑO
+
+El programa está formado por 3 clases distintas:
+	- Partida
+	- Jugador
+	- Pieza_terreno
+que representan todos los elementos del Carcassonne.
+Cada una de ewtas clases tienen una serie de métodos y atributos necesarios para "simular" una partida real, que se verán a continuación:
+
+####Clase "Partida"
+Clase para reprentar una partida real, los métodos diseñados son:
+	- ___num_jug_correcto___: Método que comprueba que el número de jugadores sea el correcto, comprobando que se encuentre entre 2 (número mínimo de jugadores) y 4 (número máximo de jugadores).
+	- ___nombres_jug_correcto___: Método que comprueba que el nombre de los jugadores sea correcto, es decir, cuenta la frecuencia de repetición de los nombres, obligando a que sea como máximo 1.
+	- ___inicializar_jugadores___: Método para inicializar la lista de jugadores, introduciendo cada nombre de jugador en un array.
+	- ___iniciaizar_baraja___: Método para inicializar la baraja, indicándole los distintos tipos de pieza que existen, y metiendo en el array de la baraja los tipos de pieza * el número de piezas de cada tipo.
 
 ***
 # REGLAS CARCASSONNE
