@@ -8,14 +8,21 @@ El programa está formado por 3 clases distintas:
 	- Jugador
 	- Pieza_terreno
 que representan todos los elementos del Carcassonne.
-Cada una de estas clases tienen una serie de métodos y atributos necesarios para "simular" una partida real, que se verán a continuación:
+Cada una de ewtas clases tienen una serie de métodos y atributos necesarios para "simular" una partida real, que se verán a continuación:
 
 ####Clase "Partida"
 Clase para reprentar una partida real, los métodos diseñados son:
 - ___num_jug_correcto___: Método que comprueba que el número de jugadores sea el correcto, comprobando que se encuentre entre 2 (número mínimo de jugadores) y 4 (número máximo de jugadores).
 - ___nombres_jug_correcto___: Método que comprueba que el nombre de los jugadores sea correcto, es decir, cuenta la frecuencia de repetición de los nombres, obligando a que sea como máximo 1.
 - ___inicializar_jugadores___: Método para inicializar la lista de jugadores, introduciendo cada nombre de jugador en un array.
-- ___iniciaizar_baraja___: Método para inicializar la baraja, indicándole los distintos tipos de pieza que existen, y metiendo en el array de la baraja los tipos de pieza * el número de piezas de cada tipo.
+- ___inicializar_baraja___: Método para inicializar la baraja, indicándole los distintos tipos de pieza que existen, y metiendo en el array de la baraja los tipos de pieza * el número de piezas de cada tipo.
+- ___inicializar_tablero___: Método para incializar el tablero, se incializa con una única pieza que será de tipo "10", y que se situará en las coordenadas [0,0].
+- ___inicializar___: Método para inicializar todos los elementos de la partida, se llamará a todos los métodos anteriores para inicializar cada atributo.
+	+ *turno*: Al iniciar la partida se iguala a "1".
+	+ *jugadores*: Se llama al método **inicializar_jugadores**, quedando en la baraja las piezas que aún se pueden jugar.
+	+ *baraja*: Llama al método **inicializar_baraja**, justo después se ejecutará el siguiente método importado de la librería "random", para aleatorizar la baraja:
+		:::python
+		random.shuffle(self.baraja)
 
 ***
 # REGLAS CARCASSONNE
