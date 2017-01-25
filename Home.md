@@ -4,9 +4,9 @@
 # CRITERIOS DE DISEÑO
 
 El programa está formado por 3 clases distintas:
-	- Partida
-	- Jugador
-	- Pieza_terreno
+- Partida
+- Jugador
+- Pieza_terreno
 que representan todos los elementos del Carcassonne.
 Cada una de ewtas clases tienen una serie de métodos y atributos necesarios para "simular" una partida real, que se verán a continuación:
 
