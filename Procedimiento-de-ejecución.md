@@ -27,7 +27,7 @@ Cada turno se ha supuesto que se divide en cinco etapas:
 2. Extracción de la pieza de terreno de la baraja.
 3. Colocación de la pieza por parte del jugador en el tablero.
 4. Introducción de un *meeple* del jugador en la pieza, si es necesario.
-5. Comprobación del cierre de caminos, castillos o monasterios.
+5. Comprobación del cierre de caminos, castillos y monasterios.
 
 ### Obtención del jugador que jugará el turno
 
@@ -72,9 +72,9 @@ posicion_meeple = 3  # sureste
 success = partida.introducir_meeple(posicion_meeple)
 ```
 
-### Comprobación del cierre de caminos, castillos o monasterios
+### Comprobación del cierre de caminos, castillos y monasterios
 
-Para finalizar el turno, se comprueba si se han cerado nuevos caminos, castillos o monasterios. Se llama al método `comprobar_cierres` de la clase `Partida`, que no recibe ningún argumento ni devuelve ningún valor, sino que actualiza la puntuación de los jugadores y registra el camino, castillo o monasterio que se ha completado.
+Para finalizar el turno, se comprueba si se han cerrado nuevos caminos, castillos o monasterios. Se llama al método `comprobar_cierres` de la clase `Partida`, que no recibe ningún argumento ni devuelve ningún valor, sino que actualiza la puntuación de los jugadores y registran los caminos, castillos y/o monasterios que se han completado.
 
 ``` python
 partida.comprobar_cierres()
