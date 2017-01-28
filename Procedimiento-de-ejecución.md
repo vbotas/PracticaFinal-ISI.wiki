@@ -97,7 +97,7 @@ Se utiliza el método `comprobar_cierre_granjas` de la clase `Partida`. Al igual
 Uso:
 
 ``` python
-partida.comprobar_cierre_granja()
+partida.comprobar_cierre_granjas()
 ```
 
 ### Obtener la clasificación final
