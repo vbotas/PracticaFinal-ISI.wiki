@@ -1,4 +1,3 @@
-# CRITERIOS DE DISEÑO
 
 El programa está formado por 3 clases distintas:
 - Partida
@@ -8,7 +7,7 @@ El programa está formado por 3 clases distintas:
 que representan todos los elementos del Carcassonne.
 Cada una de estas clases tienen una serie de métodos y atributos necesarios para "simular" una partida real, que se verán a continuación:
 
-###Clase "Partida"
+##Clase "Partida"
 
 Clase para representar una partida real, los métodos diseñados son:
 - ___num_jug_correcto___: Método que comprueba que el número de jugadores sea el correcto, comprobando que se encuentre entre 2 (número mínimo de jugadores) y 4 (número máximo de jugadores).
@@ -38,13 +37,13 @@ Clase para representar una partida real, los métodos diseñados son:
 - ___comprobar_cierre_camino___:
 
 
-###Clase "Jugador"
+##Clase "Jugador"
 
 Clase para representar a cada jugador, con los siguientes métodos:
 - ___Método "init"___: Método para inicializar la clase **"Jugador"**, con los atributos **nombre**,**meeples**,**puntuacion**.
 - ___actualizar_puntuacion___: Método que recibe un número de puntos y se suman al atributo **puntuación**.
 
-###Clase "Pieza_terreno"
+##Clase "Pieza_terreno"
 
 Clase para representar cada pieza de terreno que hay en el juego, los métodos creados son los siguientes:
 - ___posicion_tipo_terreno_en_pieza___: Método que devuelve los índices de posición en los que coincide el tipo de terreno que se le pasa como argumento.
