@@ -1,4 +1,3 @@
-
 El programa está formado por 3 clases distintas:
 - Partida
 - Jugador
@@ -7,9 +6,21 @@ El programa está formado por 3 clases distintas:
 que representan todos los elementos del Carcassonne.
 Cada una de estas clases tienen una serie de métodos y atributos necesarios para "simular" una partida real, que se verán a continuación:
 
-##Clase "Partida"
 
-Clase para representar una partida real, los métodos diseñados son:
+## Clase "Partida"
+
+Clase para representar una partida real.
+
+### Atributos
+
+- __turno__: Turno de la partida.
+- __jugadores__: Lista con elementos de la clase _Jugador_. Se corresponde con todos los jugadores de la partida.
+- __baraja__: Lista con elementos de la clase _Pieza\_Terreno_. Almacena todas las piezas de terreno que aún se pueden jugar.
+- __tablero__: Lista con elementos de la clase _Pieza\_Terreno_. Almacena todas las piezas de terreno que aún no se han jugado.
+- __caminos\_encontrados__: Lista con todos los caminos que ya se han completado. Cada camino es una lista de piezas de terreno.
+
+### Métodos
+
 - ___num_jug_correcto___: Método que comprueba que el número de jugadores sea el correcto, comprobando que se encuentre entre 2 (número mínimo de jugadores) y 4 (número máximo de jugadores).
 - ___nombres_jug_correcto___: Método que comprueba que el nombre de los jugadores sea correcto, es decir, cuenta la frecuencia de repetición de los nombres, obligando a que sea como máximo 1.
 - ___inicializar_jugadores___: Método para inicializar la lista de jugadores, introduciendo cada nombre de jugador en un array.
@@ -26,7 +37,7 @@ Clase para representar una partida real, los métodos diseñados son:
 - ___poner_pieza___: Método para comprobar si se puede colocar una pieza en la posición requerida o no, dentro de este método se llamará al método anterior para comprobar que las piezas que hay al lado de las coordenadas indicadas (si las hay) coinciden con el tipo de terreno en cada posición de la ficha. Si cumple los requisitos (comprobando los metodos de la condición), la pieza se añadirá al tablero, modificando antes las coordenadas de la pieza (ya que cuando se iniciliza la pieza las coordenadas son "None"), y el jugador que será el jugador del turno.
 - ___se_puede_poner_norte___: Método llamado en el método anterior, para comprobar que la ficha que está al norte de la posición donde queremos colocar la pieza sacada de la baraja. Comprueba que la ficha que se encuentra al norte está vacía (no hay pieza) o que la posición inferior de la pieza sea igual a la posición superior de la pieza que queremos colocar.
 - ___se_puede_poner_este___: Método llamado en el método **poner_pieza** para comprobar que la pieza que está al este de la posición donde queremos colocar la pieza sacada de la baraja. Comprueba que la ficha que se encuentra al este está vacía (no hay pieza) o que la posición izquierda de la pieza sea igual a la posición derecha de la pieza que queremos colocar.
-- ___se_puede_poner_sur___: Método llamado en el método **poner_pieza** para comprobar que la pieza que está al sur de la posición donde queremos colocar la pieza sacada de la baraja. Comrpueba que la ficha que se encuentra al sur, está vacía (no hay pieza) o que la posición superior de la pieza sea igual a la posición inferior de la pieza que queremos colocar.
+- ___se_puede_poner_sur___: Método llamado en el método **poner_pieza** para comprobar que la pieza que está al sur de la posición donde queremos colocar la pieza sacada de la baraja. Comprueba que la ficha que se encuentra al sur, está vacía (no hay pieza) o que la posición superior de la pieza sea igual a la posición inferior de la pieza que queremos colocar.
 - ___se_puede_poner_oeste___: Método llamado en el método **poner_pieza** para comprobar que la pieza que está al oeste de la posición donde queremos colocar la pieza sacada de la baraja. Comprueba que la ficha que se encuentra al oeste, está vacía (no hay pieza) o que la posición derecha de la pieza sea igual a la posición izquierda de la pieza que queremos colocar.
 - ___introducir_meeple___: Método utilizado para colocar un meeple en la última ficha colocada en el tablero. En primer lugar, se comprueba que el jugador todavía tiene meeples disponibles, en caso afirmativo, se coloca el meeple en la posición indicada (de 0 a 8, siendo 0: Norte, 1: Noreste, 2: Este, 3: Sureste, 4: Sur, 5: Suroeste, 6: Oeste, 7: Noroeste, 8: Centro).
 - ___buscar_tipo_en_tablero___: Método que busca las piezas que tiene un tipo determinado en alguno de sus lados y las almacena en un array.
@@ -39,19 +50,40 @@ Clase para representar una partida real, los métodos diseñados son:
 
 ##Clase "Jugador"
 
-Clase para representar a cada jugador, con los siguientes métodos:
-- ___Método "init"___: Método para inicializar la clase **"Jugador"**, con los atributos **nombre**,**meeples**,**puntuacion**.
+Clase para representar a cada jugador.
+
+### Atributos
+
+- __nombre__: Nombre del jugador.
+- __meeples__: Número de meeples que puede utilizar el jugador.
+- __puntuacion__: Número de puntos que ha obtenido el jugador.
+
+### Métodos
+
+- ___Método "init"___: Método para inicializar la clase **"Jugador"**, con los atributos **nombre**, **meeples**, **puntuacion**.
 - ___actualizar_puntuacion___: Método que recibe un número de puntos y se suman al atributo **puntuación**.
+
 
 ##Clase "Pieza_terreno"
 
-Clase para representar cada pieza de terreno que hay en el juego, los métodos creados son los siguientes:
+Clase para representar cada pieza de terreno que hay en el juego.
+
+### Atributos
+
+- __tipo__: Tipo de la pieza. Cada tipo se diferencia del resto por los terrenos que lo forman.
+- __posicion__: Distribución de los terrenos en la pieza. Es una lista que almacena el tipo de terreno de las ocho divisiones de la pieza y del centro.
+- __coordenadas__: Ubicación de la pieza en el tablero. Es una lista de la forma [Coordenada X, Coordenada Y].
+- __meeples__: Posición del meeple ubicado en la pieza.
+- __jugador__: Jugador que ha colocado la pieza.
+
+### Métodos
+
 - ___posicion_tipo_terreno_en_pieza___: Método que devuelve los índices de posición en los que coincide el tipo de terreno que se le pasa como argumento.
-- ___repetir_pieza___: Método que repite cada pieza, el número de veces que aparezca en el juego real. Esta función es la que se llama para incializar la baraja y que se introduzcan las 72 piezas totales de los 19 tipos que existen.
+- ___repetir_pieza___: Método que repite cada pieza, el número de veces que aparezca en el juego real. Esta función es la que se llama para inicializar la baraja y que se introduzcan las 72 piezas totales de los 19 tipos que existen.
 - ___asignar_posicion___: Método que asigna los distintos tipos de territorios al atributo **posición**. El array se corresponde con la parte [Norte, Noreste, Este, Sureste, Sur, Suroeste, Oeste, Noroeste, Centro].
-- ___Método "init"___: Método para incializar la clase **"Pieza_terreno"** con los atributos:
+- ___Método "init"___: Método para inicializar la clase **"Pieza_terreno"** con los atributos:
 	+ *tipo*
 	+ *posición*: Llama al método **asignar_posicion** pasándole un tipo de pieza.
 	+ *coordenadas*: Inicialmente [None,None].
 	+ *meeples*: Si no hay meeples colocados en la pieza, será "None", en caso de haberlos, será igual a la posición en la que se encuentran los meeples de [0,8].
-	+ *jugador*: Jugador que ha colocado la pieza.
+	+ *jugador*: Inicialmente None.
