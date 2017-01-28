@@ -76,6 +76,8 @@ success = partida.introducir_meeple(posicion_meeple)
 
 Para finalizar el turno, se comprueba si se han cerrado nuevos caminos, castillos o monasterios. Se llama al método `comprobar_cierres` de la clase `Partida`, que no recibe ningún argumento ni devuelve ningún valor, sino que actualiza la puntuación de los jugadores y registran los caminos, castillos y/o monasterios que se han completado.
 
+Uso:
+
 ``` python
 partida.comprobar_cierres()
 ```
@@ -92,7 +94,7 @@ Para la finalización se la partida se considera que hay dos pasos:
 
 Se utiliza el método `comprobar_cierre_granjas` de la clase `Partida`. Al igual que `comprobar_cierres`, no recibe ni devuelve argumentos, sino que actualiza la puntuación de los jugadores.
 
-Ejemplo de uso:
+Uso:
 
 ``` python
 partida.comprobar_cierre_granja()
