@@ -12,7 +12,7 @@ Para inicializar la partida bastará con utilizar el método `inicializar` de la
 Un ejemplo de ejecución sería:
 
 ``` python
-lista_nombres =['Paco','Ana','Laura','Pepe']
+lista_nombres = ['Paco','Ana','Laura','Pepe']
 partida = Partida().inicializar(lista_nombres)
 ```
 
