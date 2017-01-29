@@ -21,27 +21,27 @@ Turno de la partida.
 
 ### .jugadores
 
-Lista con elementos de la clase _Jugador_, correspondiente a todos los jugadores de la partida.
+Lista con elementos de la clase [Jugador](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador), correspondiente a todos los jugadores de la partida.
 
 ### .baraja
 
-Lista con elementos de la clase _Pieza\_Terreno_. Almacena todas las piezas de terreno que aún se pueden jugar, es decir, todas aquellas que aún no se han añadido al tablero.
+Lista con elementos de la clase [Pieza_terreno](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno). Almacena todas las piezas de terreno que aún se pueden jugar, es decir, todas aquellas que aún no se han añadido al tablero.
 
 ### .tablero
 
-Lista con elementos de la clase _Pieza\_Terreno_. Almacena todas las piezas de terreno que ya se han jugado.
+Lista con elementos de la clase [Pieza_terreno](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno). Almacena todas las piezas de terreno que ya se han jugado.
 
 ### .caminos_encontrados
 
-Lista con todos los caminos que ya se han cerrado. Cada camino es una lista de elementos de la clase _Pieza\_Terreno_.
+Lista con todos los caminos que ya se han cerrado. Cada camino es una lista de elementos de la clase [Pieza_terreno](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno).
 
 ### .monasterios_encontrados
 
-Lista con todas las piezas de monasterio que ya se han cerrado. Cada pieza de monasterio es un elemento de la clase _Pieza\_Terreno_.
+Lista con todas las piezas de monasterio que ya se han cerrado. Cada pieza de monasterio es un elemento de la clase [Pieza_terreno](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno).
 
 ### .lista_turnos
 
-Lista con elementos de la clase _Jugador_. Representa el jugador que debe jugar en cada turno de la partida.
+Lista con elementos de la clase [Jugador](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador). Representa el jugador que debe jugar en cada turno de la partida.
 
 ## Métodos
 
