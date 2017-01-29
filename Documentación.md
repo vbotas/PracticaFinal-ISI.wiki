@@ -109,6 +109,13 @@ Representa el jugador que debe jugar en cada turno de la partida.
 	+ *baraja*: Llama al método `inicializar_baraja`, justo después se ejecutará `random.shuffle(self.baraja)` método importado de la librería "random", para aleatorizar la baraja.
 	+ *tablero*: Llamará al método `inicializar_tablero`, donde se almacenarán las fichas que ya se han jugado.
 
+### .jugador_turno(*self*)
+
+* Parámetros de salida:
+    * jugador: [_Jugador_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador)
+
+* Descripción: Devuelve el jugador al que le toca jugar en el turno actual.
+
 ### .orden_jugadores_ptos(*self*, lista_jugadores)
 
 * Parámetros de entrada:
