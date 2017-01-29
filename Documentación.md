@@ -86,13 +86,13 @@ Representa el jugador que debe jugar en cada turno de la partida.
 
 * Descripción: Método para inicializar la lista de jugadores, introduciendo cada nombre de jugador en un array.
 
-### .inicializar_baraja(*init*)
+### .inicializar_baraja(*self*)
 
 * Parámetros de salida: *Array* de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
 
 * Descripcion: Método para inicializar la baraja, indicándole los distintos tipos de pieza que existen, y metiendo en el array de la baraja los tipos de pieza * el número de piezas de cada tipo.
 
-### .inicializar_tablero(*init*)
+### .inicializar_tablero(*self*)
 
 * Parámetros de salida: *Array* de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
 
