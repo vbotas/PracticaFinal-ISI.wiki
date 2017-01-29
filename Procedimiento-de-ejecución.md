@@ -16,7 +16,7 @@ lista_nombres = ['Paco','Ana','Laura','Pepe']
 partida = Partida().inicializar(lista_nombres)
 ```
 
-Más información de este método [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Criterios-de-dise%C3%B1o#m%C3%A9todos).
+Más información de este método [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#inicializarself-nombres_jugadores).
 ***
 
 ## 2. Desarrollo del juego
@@ -31,7 +31,7 @@ Cada turno se ha supuesto que se divide en cinco etapas:
 
 ### 2.1. Obtención del jugador que jugará el turno
 
-Se realizará utilizando el método `jugador_turno` de la clase `Partida`. No toma ningún argumento. Devuelve una estructura de la clase `Jugador` correspondiente al jugador de ese turno.
+Se realizará utilizando el método `jugador_turno` de la clase `Partida`. No toma ningún argumento. Devuelve una estructura de la clase `Jugador` correspondiente al jugador de ese turno. Más información de este método [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#jugador_turnoself).
 
 Ejemplo de uso:
 
@@ -41,7 +41,7 @@ jugador = partida.jugador_turno()
 
 ### 2.2. Extracción de la pieza de terreno de la baraja
 
-Se hace por medio del método `sacar_pieza` de la clase `Partida`. No toma ningún argumento. Devuelve una estructura de la clase `Pieza_terreno` correspondiente a la pieza que se jugará en ese turno.
+Se hace por medio del método `sacar_pieza` de la clase `Partida`. No toma ningún argumento. Devuelve una estructura de la clase `Pieza_terreno` correspondiente a la pieza que se jugará en ese turno. Más información de este método [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#sacar_piezaself).
 
 Ejemplo de uso:
 
@@ -51,7 +51,7 @@ pieza_sacada = partida.sacar_pieza()
 
 ### 2.3. Colocación de la pieza por parte del jugador en el tablero
 
-Hay que utilizar el método `poner_pieza` de la clase `Partida`. Es necesario pasarle como argumento la estructura de la pieza que se pretende colocar y las coordenadas en las que se ubicaría. Devuelve un *booleano* que indica si se ha colocado o no, dependiendo de las piezas que hay alrededor de esas coordenadas.
+Hay que utilizar el método `poner_pieza` de la clase `Partida`. Es necesario pasarle como argumento la estructura de la pieza que se pretende colocar y las coordenadas en las que se ubicaría. Devuelve un *booleano* que indica si se ha colocado o no, dependiendo de las piezas que hay alrededor de esas coordenadas. Más información de este método [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#poner_piezaself-pieza_colocar-coordenadas_colocar).
 
 Ejemplo de uso:
 
@@ -63,7 +63,7 @@ success = partida.poner_pieza(pieza_a_colocar,coordenadas)
 
 ### 2.4. Introducción de un *meeple* del jugador en la pieza
 
-Este método solo se llamaría si el jugador desea colocar un meeple en la pieza que acaba de colocar. Se utiliza el método `introducir_meeple` de la clase `Partida`. Recibe como argumento un entero correspondiente a la posición de la pieza en la que se quiere introducir el meeple (se puede consultar [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Criterios-de-dise%C3%B1o#m%C3%A9todos)). Devuelve un booleano que indica si se ha introducido o no.
+Este método solo se llamaría si el jugador desea colocar un meeple en la pieza que acaba de colocar. Se utiliza el método `introducir_meeple` de la clase `Partida`. Recibe como argumento un entero correspondiente a la posición de la pieza en la que se quiere introducir el meeple (se puede consultar [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Criterios-de-dise%C3%B1o#m%C3%A9todos)). Devuelve un booleano que indica si se ha introducido o no. Más información de este método [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#introducir_meepleself-posicion_meeple)
 
 Ejemplo de uso:
 
@@ -74,7 +74,7 @@ success = partida.introducir_meeple(posicion_meeple)
 
 ### 2.5. Comprobación del cierre de caminos, castillos y monasterios
 
-Para finalizar el turno, se comprueba si se han cerrado nuevos caminos, castillos o monasterios. Se llama al método `comprobar_cierres` de la clase `Partida`, que no recibe ningún argumento ni devuelve ningún valor, sino que actualiza la puntuación de los jugadores y registran los caminos, castillos y/o monasterios que se han completado.
+Para finalizar el turno, se comprueba si se han cerrado nuevos caminos, castillos o monasterios. Se llama al método `comprobar_cierres` de la clase `Partida`, que no recibe ningún argumento ni devuelve ningún valor, sino que actualiza la puntuación de los jugadores y registran los caminos, castillos y/o monasterios que se han completado. Más información de este método [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#comprobar_cierresself)
 
 Uso:
 
@@ -92,7 +92,7 @@ Para la finalización se la partida se considera que hay dos pasos:
 
 ### 3.1. Sumar la puntuación de las granjas
 
-Se utiliza el método `comprobar_cierre_granjas` de la clase `Partida`. Al igual que `comprobar_cierres`, no recibe ni devuelve argumentos, sino que actualiza la puntuación de los jugadores.
+Se utiliza el método `comprobar_cierre_granjas` de la clase `Partida`. Al igual que `comprobar_cierres`, no recibe ni devuelve argumentos, sino que actualiza la puntuación de los jugadores. 
 
 Uso:
 
@@ -102,7 +102,7 @@ partida.comprobar_cierre_granjas()
 
 ### 3.2. Obtener la clasificación final
 
-Se usa el método `orden_jugadores_ptos` de la clase `Partida`. Recibe como argumento una lista de estructuras de la clase `Jugador`, y la devuelve ordenada por su puntuación en sentido descendente.
+Se usa el método `orden_jugadores_ptos` de la clase `Partida`. Recibe como argumento una lista de estructuras de la clase `Jugador`, y la devuelve ordenada por su puntuación en sentido descendente. Más información de este método [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#orden_jugadores_ptosself-lista_jugadores)
 
 Ejemplo de uso:
 
