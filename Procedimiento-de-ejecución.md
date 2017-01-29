@@ -5,7 +5,7 @@ En esta página se describe el procedimiento en el que se deberían ejecutar los
 3. Finalización de la partida.
 
 
-## Inicialización de la partida
+## 1. Inicialización de la partida
 
 Para inicializar la partida bastará con utilizar el método `inicializar` de la clase `Partida`, pasándole únicamente como argumento una lista con los nombres de los jugadores. Tan sólo permite entre 2 y 4 jugadores, y un nombre no se puede repetir para varios jugadores. Devuelve una estructura de la clase `Partida`.
 
@@ -19,7 +19,7 @@ partida = Partida().inicializar(lista_nombres)
 Más información de este método [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Criterios-de-dise%C3%B1o#m%C3%A9todos).
 ***
 
-## Desarrollo del juego
+## 2. Desarrollo del juego
 
 Cada turno se ha supuesto que se divide en cinco etapas:
 
@@ -29,7 +29,7 @@ Cada turno se ha supuesto que se divide en cinco etapas:
 4. Introducción de un *meeple* del jugador en la pieza, si es necesario.
 5. Comprobación del cierre de caminos, castillos y monasterios.
 
-### Obtención del jugador que jugará el turno
+### 2.1. Obtención del jugador que jugará el turno
 
 Se realizará utilizando el método `jugador_turno` de la clase `Partida`. No toma ningún argumento. Devuelve una estructura de la clase `Jugador` correspondiente al jugador de ese turno.
 
@@ -39,7 +39,7 @@ Ejemplo de uso:
 jugador = partida.jugador_turno()
 ```
 
-### Extracción de la pieza de terreno de la baraja
+### 2.2. Extracción de la pieza de terreno de la baraja
 
 Se hace por medio del método `sacar_pieza` de la clase `Partida`. No toma ningún argumento. Devuelve una estructura de la clase `Pieza_terreno` correspondiente a la pieza que se jugará en ese turno.
 
@@ -49,7 +49,7 @@ Ejemplo de uso:
 pieza_sacada = partida.sacar_pieza()
 ```
 
-### Colocación de la pieza por parte del jugador en el tablero
+### 2.3. Colocación de la pieza por parte del jugador en el tablero
 
 Hay que utilizar el método `poner_pieza` de la clase `Partida`. Es necesario pasarle como argumento la estructura de la pieza que se pretende colocar y las coordenadas en las que se ubicaría. Devuelve un *booleano* que indica si se ha colocado o no, dependiendo de las piezas que hay alrededor de esas coordenadas.
 
@@ -61,7 +61,7 @@ coordenadas = [3, 2] # [Coordenada X, Coordenada Y]
 success = partida.poner_pieza(pieza_a_colocar,coordenadas)
 ```
 
-### Introducción de un *meeple* del jugador en la pieza
+### 2.4. Introducción de un *meeple* del jugador en la pieza
 
 Este método solo se llamaría si el jugador desea colocar un meeple en la pieza que acaba de colocar. Se utiliza el método `introducir_meeple` de la clase `Partida`. Recibe como argumento un entero correspondiente a la posición de la pieza en la que se quiere introducir el meeple (se puede consultar [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Criterios-de-dise%C3%B1o#m%C3%A9todos)). Devuelve un booleano que indica si se ha introducido o no.
 
@@ -72,7 +72,7 @@ posicion_meeple = 3  # sureste
 success = partida.introducir_meeple(posicion_meeple)
 ```
 
-### Comprobación del cierre de caminos, castillos y monasterios
+### 2.5. Comprobación del cierre de caminos, castillos y monasterios
 
 Para finalizar el turno, se comprueba si se han cerrado nuevos caminos, castillos o monasterios. Se llama al método `comprobar_cierres` de la clase `Partida`, que no recibe ningún argumento ni devuelve ningún valor, sino que actualiza la puntuación de los jugadores y registran los caminos, castillos y/o monasterios que se han completado.
 
@@ -83,14 +83,14 @@ partida.comprobar_cierres()
 ```
 ***
 
-## Finalización de la partida
+## 3. Finalización de la partida
 
 Para la finalización se la partida se considera que hay dos pasos:
 
 1. Sumar la puntuación de las granjas.
 2. Obtener la clasificación final.
 
-### Sumar la puntuación de las granjas
+### 3.1. Sumar la puntuación de las granjas
 
 Se utiliza el método `comprobar_cierre_granjas` de la clase `Partida`. Al igual que `comprobar_cierres`, no recibe ni devuelve argumentos, sino que actualiza la puntuación de los jugadores.
 
@@ -100,7 +100,7 @@ Uso:
 partida.comprobar_cierre_granjas()
 ```
 
-### Obtener la clasificación final
+### 3.2. Obtener la clasificación final
 
 Se usa el método `orden_jugadores_ptos` de la clase `Partida`. Recibe como argumento una lista de estructuras de la clase `Jugador`, y la devuelve ordenada por su puntuación en sentido descendente.
 
