@@ -2,7 +2,7 @@
 
 El programa está formado por tres clases distintas que representan todos los elementos del Carcassonne:
 
-* [Partoda](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-partida)
+* [Partida](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-partida)
 * [Jugador](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador)
 * [Pieza_terreno](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
 
@@ -114,8 +114,22 @@ Número de puntos que ha obtenido el jugador.
 
 ## Métodos
 
-- ___Método "init"___: Método para inicializar la clase **"Jugador"**, con los atributos **nombre**, **meeples**, **puntuacion**.
-- ___actualizar_puntuacion___: Método que recibe un número de puntos y se suman al atributo **puntuación**.
+### .init(*self*, nombre)
+
+* Parámetros de entrada: 
+   * nombre: _string_. Nombre que se le desea asignar al jugador.
+
+* Descripción: Método para inicializar la clase *Jugador*. A cada atributo se le asigna el valor:
+    * nombre: Nombre pasado como argumento.
+    * meeples: 8.
+    * puntuacion: 0.
+
+### .actualizar_puntuacion(*self*, puntos)
+
+* Parámetros de entrada: 
+   * puntos: _int_. Número de puntos que se le desea añadir al jugador.
+
+* Descripción: Método que recibe un número de puntos y se suman al atributo *puntuación*.
 
 
 # Clase "Pieza_terreno"
@@ -178,12 +192,42 @@ Jugador que ha colocado la pieza.
 
 ## Métodos
 
-- ___posicion_tipo_terreno_en_pieza___: Método que devuelve los índices de posición en los que coincide el tipo de terreno que se le pasa como argumento.
-- ___repetir_pieza___: Método que repite cada pieza, el número de veces que aparezca en el juego real. Esta función es la que se llama para inicializar la baraja y que se introduzcan las 72 piezas totales de los 19 tipos que existen.
-- ___asignar_posicion___: Método que asigna los distintos tipos de territorios al atributo **posición**. El array se corresponde con la parte [Norte, Noreste, Este, Sureste, Sur, Suroeste, Oeste, Noroeste, Centro].
-- ___Método "init"___: Método para inicializar la clase **"Pieza_terreno"** con los atributos:
-	+ *tipo*
-	+ *posición*: Llama al método **asignar_posicion** pasándole un tipo de pieza.
-	+ *coordenadas*: Inicialmente [None,None].
-	+ *meeples*: Si no hay meeples colocados en la pieza, será "None", en caso de haberlos, será igual a la posición en la que se encuentran los meeples de [0,8].
-	+ *jugador*: Inicialmente None.
+### .init(*self*, tipo)
+
+* Parámetros de entrada:
+    * tipo: *int*. Tipo de la pieza.
+
+* Descripción: Inicialización de un elemento de _Pieza\_terreno_. Los atributos toman los valores:
+	+ tipo: Tipo recibido como argumento
+	+ posición: Llama al método `asignar_posicion` pasándole el tipo
+	+ coordenadas: [None,None].
+	+ meeples: None
+	+ jugador: None
+
+### .posicion_tipo_terreno_en_pieza(*self*, tipo_terreno)
+
+* Parámetros de entrada:
+    * tipo_terreno: *string*.
+
+* Parámetros de salida:
+    * indices_posicion: *Array* de *int*.
+
+* Descripción: Método que devuelve los índices de posición en los que coincide el tipo de terreno que se le pasa como argumento.
+
+### .repetir_pieza(*self*)
+
+* Parámetros de salida: 
+    * pieza_repetida: *Array* de elementos de *Pieza_terreno*
+
+* Descripción: Método que repite cada pieza, el número de veces que aparezca en el juego real. Esta función es la que se llama para inicializar la baraja y que se introduzcan las 72 piezas totales de los 19 tipos que existen.
+
+### .asignar_posicion(*self*, tipo)
+
+* Parámetros de entrada:
+    * tipo: *int*
+
+* Parámetros de salida:
+    * posicion: *Array* de *string*
+
+* Descripción: Método que asigna los distintos tipos de territorios al atributo *posición*.
+
