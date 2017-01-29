@@ -1,17 +1,19 @@
-El programa está formado por 3 clases distintas:
+# Información general
+
+El programa está formado por 3 clases distintas que representan todos los elementos del Carcassonne:
+
 - Partida
 - Jugador
 - Pieza_terreno
 
-que representan todos los elementos del Carcassonne.
 Cada una de estas clases tienen una serie de métodos y atributos necesarios para "simular" una partida real, que se verán a continuación:
 
 
-## Clase "Partida"
+# Clase "Partida"
 
 Clase para representar una partida real.
 
-### Atributos
+## Atributos
 
 - __turno__: Turno de la partida.
 - __jugadores__: Lista con elementos de la clase _Jugador_. Se corresponde con todos los jugadores de la partida.
@@ -19,7 +21,7 @@ Clase para representar una partida real.
 - __tablero__: Lista con elementos de la clase _Pieza\_Terreno_. Almacena todas las piezas de terreno que aún no se han jugado.
 - __caminos\_encontrados__: Lista con todos los caminos que ya se han completado. Cada camino es una lista de piezas de terreno.
 
-### Métodos
+## Métodos
 
 - ___num_jug_correcto___: Método que comprueba que el número de jugadores sea el correcto, comprobando que se encuentre entre 2 (número mínimo de jugadores) y 4 (número máximo de jugadores).
 - ___nombres_jug_correcto___: Método que comprueba que el nombre de los jugadores sea correcto, es decir, cuenta la frecuencia de repetición de los nombres, obligando a que sea como máximo 1.
@@ -48,27 +50,27 @@ Clase para representar una partida real.
 - ___comprobar_cierre_camino___:
 
 
-##Clase "Jugador"
+#Clase "Jugador"
 
 Clase para representar a cada jugador.
 
-### Atributos
+## Atributos
 
 - __nombre__: Nombre del jugador.
 - __meeples__: Número de meeples que puede utilizar el jugador.
 - __puntuacion__: Número de puntos que ha obtenido el jugador.
 
-### Métodos
+## Métodos
 
 - ___Método "init"___: Método para inicializar la clase **"Jugador"**, con los atributos **nombre**, **meeples**, **puntuacion**.
 - ___actualizar_puntuacion___: Método que recibe un número de puntos y se suman al atributo **puntuación**.
 
 
-##Clase "Pieza_terreno"
+# Clase "Pieza_terreno"
 
 Clase para representar cada pieza de terreno que hay en el juego.
 
-### Atributos
+## Atributos
 
 - __tipo__: Tipo de la pieza. Cada tipo se diferencia del resto por los terrenos que lo forman.
 - __posicion__: Distribución de los terrenos en la pieza. Es una lista que almacena el tipo de terreno de las ocho divisiones de la pieza y del centro.
@@ -76,7 +78,7 @@ Clase para representar cada pieza de terreno que hay en el juego.
 - __meeples__: Posición del meeple ubicado en la pieza.
 - __jugador__: Jugador que ha colocado la pieza.
 
-### Métodos
+## Métodos
 
 - ___posicion_tipo_terreno_en_pieza___: Método que devuelve los índices de posición en los que coincide el tipo de terreno que se le pasa como argumento.
 - ___repetir_pieza___: Método que repite cada pieza, el número de veces que aparezca en el juego real. Esta función es la que se llama para inicializar la baraja y que se introduzcan las 72 piezas totales de los 19 tipos que existen.
