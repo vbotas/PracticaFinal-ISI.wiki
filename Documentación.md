@@ -59,31 +59,196 @@ Representa el jugador que debe jugar en cada turno de la partida.
 
 ## Métodos
 
-- ___num_jug_correcto___: Método que comprueba que el número de jugadores sea el correcto, comprobando que se encuentre entre 2 (número mínimo de jugadores) y 4 (número máximo de jugadores).
-- ___nombres_jug_correcto___: Método que comprueba que el nombre de los jugadores sea correcto, es decir, cuenta la frecuencia de repetición de los nombres, obligando a que sea como máximo 1.
-- ___inicializar_jugadores___: Método para inicializar la lista de jugadores, introduciendo cada nombre de jugador en un array.
-- ___inicializar_baraja___: Método para inicializar la baraja, indicándole los distintos tipos de pieza que existen, y metiendo en el array de la baraja los tipos de pieza * el número de piezas de cada tipo.
-- ___inicializar_tablero___: Método para incializar el tablero, se incializa con una única pieza que será de tipo "10", y que se situará en las coordenadas [0,0].
-- ___inicializar___: Método para inicializar todos los elementos de la partida, se llamará a todos los métodos anteriores para inicializar cada atributo.
+### .num_jug_correcto(*self*, nombres_jugadores)
+
+* Parámetros de entrada:
+    * nombres_jugadores: *Array* de *string*
+
+* Parámetros de salida: *bool*
+
+* Descripción: Método que comprueba que el número de jugadores sea el correcto, comprobando que se encuentre entre 2 (número mínimo de jugadores) y 4 (número máximo de jugadores).
+
+### .nombres_jug_correcto(*self*, nombres_jugadores)
+
+* Parámetros de entrada:
+    * nombres_jugadores: *Array* de *string*
+
+* Parámetros de salida: *bool*
+
+* Descripción: Método que comprueba que el nombre de los jugadores sea correcto, es decir, cuenta la frecuencia de repetición de los nombres, obligando a que sea como máximo 1.
+
+### .inicializar_jugadores(*self*, nombres_jugadores)
+
+* Parámetros de entrada:
+    * nombres_jugadores: *Array* de *string*
+
+* Parámetros de salida: *Array* de [_Jugadores_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador)
+
+* Descripción: Método para inicializar la lista de jugadores, introduciendo cada nombre de jugador en un array.
+
+### .inicializar_baraja(*init*)
+
+* Parámetros de salida: *Array* de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Descripcion: Método para inicializar la baraja, indicándole los distintos tipos de pieza que existen, y metiendo en el array de la baraja los tipos de pieza * el número de piezas de cada tipo.
+
+### .inicializar_tablero(*init*)
+
+* Parámetros de salida: *Array* de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Descripcion: Método para incializar el tablero, se incializa con una única pieza que será de tipo "10", y que se situará en las coordenadas [0,0].
+
+### .inicializar(*self*, nombres_jugadores)
+
+* Parámetros de entrada: 
+    * nombres_jugadores: *Array* de *string*
+
+* Descripcion: Método para inicializar todos los elementos de la partida, se llamará a todos los métodos anteriores para inicializar cada atributo.
 	+ *turno*: Al iniciar la partida se iguala a "1".
-	+ *jugadores*: Se llama al método **inicializar_jugadores**, quedando en la baraja las piezas que aún se pueden jugar.
-	+ *baraja*: Llama al método **inicializar_baraja**, justo después se ejecutará `random.shuffle(self.baraja)` método importado de la librería "random", para aleatorizar la baraja.
-	+ *tablero*: Llamará al método **inicializar_tablero**, donde se almacenarán las fichas que ya se han jugado.
-- ___orden_jugadores_ptos___: Método para ordenar los jugadores en función de la puntuación de cada uno de ellos.
-- ___sacar_pieza___: Método para sacar una pieza de la baraja, el turno será igual a la longitud del tablero (ya que en cada turno se coloca una pieza), y cogeremos el elemento "turno-1" de la baraja, y haremos un "pop" del array de la baraja para que dicha pieza no vuelva a salir.
-- ___ver_pieza_tablero___: Con este método vemos cuál es la pieza que está colocada en el tablero en unas coordenadas concretas. El método recorrerá el tablero hasta encontrar una pieza cuyas coordenadas coincidan con las coordenadas recibidas.
-- ___poner_pieza___: Método para comprobar si se puede colocar una pieza en la posición requerida o no, dentro de este método se llamará al método anterior para comprobar que las piezas que hay al lado de las coordenadas indicadas (si las hay) coinciden con el tipo de terreno en cada posición de la ficha. Si cumple los requisitos (comprobando los metodos de la condición), la pieza se añadirá al tablero, modificando antes las coordenadas de la pieza (ya que cuando se iniciliza la pieza las coordenadas son "None"), y el jugador que será el jugador del turno.
-- ___se_puede_poner_norte___: Método llamado en el método anterior, para comprobar que la ficha que está al norte de la posición donde queremos colocar la pieza sacada de la baraja. Comprueba que la ficha que se encuentra al norte está vacía (no hay pieza) o que la posición inferior de la pieza sea igual a la posición superior de la pieza que queremos colocar.
-- ___se_puede_poner_este___: Método llamado en el método **poner_pieza** para comprobar que la pieza que está al este de la posición donde queremos colocar la pieza sacada de la baraja. Comprueba que la ficha que se encuentra al este está vacía (no hay pieza) o que la posición izquierda de la pieza sea igual a la posición derecha de la pieza que queremos colocar.
-- ___se_puede_poner_sur___: Método llamado en el método **poner_pieza** para comprobar que la pieza que está al sur de la posición donde queremos colocar la pieza sacada de la baraja. Comprueba que la ficha que se encuentra al sur, está vacía (no hay pieza) o que la posición superior de la pieza sea igual a la posición inferior de la pieza que queremos colocar.
-- ___se_puede_poner_oeste___: Método llamado en el método **poner_pieza** para comprobar que la pieza que está al oeste de la posición donde queremos colocar la pieza sacada de la baraja. Comprueba que la ficha que se encuentra al oeste, está vacía (no hay pieza) o que la posición derecha de la pieza sea igual a la posición izquierda de la pieza que queremos colocar.
-- ___introducir_meeple___: Método utilizado para colocar un meeple en la última ficha colocada en el tablero. En primer lugar, se comprueba que el jugador todavía tiene meeples disponibles, en caso afirmativo, se coloca el meeple en la posición indicada (de 0 a 8, siendo 0: Norte, 1: Noreste, 2: Este, 3: Sureste, 4: Sur, 5: Suroeste, 6: Oeste, 7: Noroeste, 8: Centro).
-- ___buscar_tipo_en_tablero___: Método que busca las piezas que tiene un tipo determinado en alguno de sus lados y las almacena en un array.
-- ___comprobar_cierre_monasterio___: Método que llama al método anterior, indicándole que busque piezas con el tipo "Monasterio".
-- ___buscar_ind_jugador___: Busca el índice en el array de jugadores en el que se encuentre el jugador requerido.
-- ___jugador_con_mas_meeples___: Método que devuelve el/los jugadores que más meeples tienen en una lista de piezas que se le pasa. Si hay más de un jugador con meeples en esa pieza, nos quedamos con el que mas tenga comprobando la frecuencia con la que aparecen los nombres.
-- ___buscar_caminos_cerrados___:
-- ___comprobar_cierre_camino___:
+	+ *jugadores*: Se llama al método `inicializar_jugadores`, quedando en la baraja las piezas que aún se pueden jugar.
+	+ *baraja*: Llama al método `inicializar_baraja`, justo después se ejecutará `random.shuffle(self.baraja)` método importado de la librería "random", para aleatorizar la baraja.
+	+ *tablero*: Llamará al método `inicializar_tablero`, donde se almacenarán las fichas que ya se han jugado.
+
+### .orden_jugadores_ptos(*self*, lista_jugadores)
+
+* Parámetros de entrada:
+    * lista_jugadores: *Array* de [_Jugadores_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador)
+
+* Parámetros de salida:
+    * lista_jugadores: *Array* de [_Jugadores_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador)
+
+* Descripción: Método para ordenar los jugadores en función de la puntuación de cada uno de ellos.
+
+### .sacar_pieza(self)
+
+* Parámetros de salida:
+    * pieza_sacada: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Descripción: Método para sacar una pieza de la baraja, el turno será igual a la longitud del tablero (ya que en cada turno se coloca una pieza), y cogeremos el elemento "turno-1" de la baraja, y haremos un "pop" del array de la baraja para que dicha pieza no vuelva a salir.
+
+### .ver_pieza_tablero(*self*, coords)
+
+* Parámetros de entrada:
+    * coords: *Array* de *int*
+
+* Parámetros de salida:
+    * pieza: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Descripción: Con este método vemos cuál es la pieza que está colocada en el tablero en unas coordenadas concretas. El método recorrerá el tablero hasta encontrar una pieza cuyas coordenadas coincidan con las coordenadas recibidas.
+
+### .poner_pieza(*self*, pieza_colocar, coordenadas_colocar)
+
+* Parámetros de entrada:
+    * pieza_colocar: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+    * coordenadas_colocar: *Array* de *int*
+
+* Parámetros de salida:
+    * *bool*
+
+* Descripción: Método para comprobar si se puede colocar una pieza en la posición requerida o no, dentro de este método se llamará al método anterior para comprobar que las piezas que hay al lado de las coordenadas indicadas (si las hay) coinciden con el tipo de terreno en cada posición de la ficha. Si cumple los requisitos (comprobando los metodos de la condición), la pieza se añadirá al tablero, modificando antes las coordenadas de la pieza (ya que cuando se inicializa la pieza las coordenadas son "None"), y el jugador que será el jugador del turno.
+
+### .se_puede_poner_norte(*self*, pieza_norte, pieza_colocar)
+
+* Parámetros de entrada:
+    * pieza_norte: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+    * pieza_colocar: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Parámetros de salida:
+    * *bool*
+
+* Descripción: Método llamado en el método anterior, para comprobar que la ficha que está al norte de la posición donde queremos colocar la pieza sacada de la baraja. Comprueba que la ficha que se encuentra al norte está vacía (no hay pieza) o que la posición inferior de la pieza sea igual a la posición superior de la pieza que queremos colocar.
+
+### .se_puede_poner_sur(*self*, pieza_sur, pieza_colocar)
+
+* Parámetros de entrada:
+    * pieza_sur: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+    * pieza_colocar: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Parámetros de salida:
+    * *bool*
+
+* Descripción: Método llamado en el método `poner_pieza` para comprobar que la pieza que está al sur de la posición donde queremos colocar la pieza sacada de la baraja. Comprueba que la ficha que se encuentra al sur, está vacía (no hay pieza) o que la posición superior de la pieza sea igual a la posición inferior de la pieza que queremos colocar.
+
+### se_puede_poner_este(*self*, pieza_este, pieza_colocar)
+
+* Parámetros de entrada:
+    * pieza_este: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+    * pieza_colocar: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Parámetros de salida:
+    * *bool*
+
+* Descripción: Método llamado en el método **poner_pieza** para comprobar que la pieza que está al este de la posición donde queremos colocar la pieza sacada de la baraja. Comprueba que la ficha que se encuentra al este está vacía (no hay pieza) o que la posición izquierda de la pieza sea igual a la posición derecha de la pieza que queremos colocar.
+
+### .se_puede_poner_oeste(*self*, pieza_oeste, pieza_colocar)
+
+* Parámetros de entrada:
+    * pieza_oeste: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+    * pieza_colocar: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Parámetros de salida:
+    * *bool*
+
+* Descripción: Método llamado en el método **poner_pieza** para comprobar que la pieza que está al oeste de la posición donde queremos colocar la pieza sacada de la baraja. Comprueba que la ficha que se encuentra al oeste, está vacía (no hay pieza) o que la posición derecha de la pieza sea igual a la posición izquierda de la pieza que queremos colocar.
+
+### .introducir_meeple(*self*, posicion_meeple)
+
+* Parámetros de entrada:
+    * posicion_meeple: *int*
+
+* Parámetros de salida:
+    * *bool*
+
+* Descripcion: Método utilizado para colocar un meeple en la última ficha colocada en el tablero. En primer lugar, se comprueba que el jugador todavía tiene meeples disponibles, en caso afirmativo, se coloca el meeple en la posición indicada (de 0 a 8, siendo 0: Norte, 1: Noreste, 2: Este, 3: Sureste, 4: Sur, 5: Suroeste, 6: Oeste, 7: Noroeste, 8: Centro).
+
+### .buscar_tipo_en_tablero(*self*, tipo)
+
+* Parámetros de entrada:
+    * tipo: *string*
+
+* Parámetros de salida:
+    * piezas:  *Array* de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Descripcion: Método que busca las piezas que tiene un tipo determinado en alguno de sus lados y las almacena en un array.
+
+### .comprobar_cierre_monasterio(*self*)
+
+* Descripcion: Método que llama al método anterior, indicándole que busque piezas con el tipo "Monasterio".
+
+### .buscar_ind_jugador(*self*, jugador)
+
+* Parámetros de entrada:
+    * jugador: *String*
+
+* Parámetros de salida:
+    * ind: *int*
+
+* Descripción: Busca el índice en el array de jugadores en el que se encuentre el jugador requerido.
+
+### .jugador_con_mas_meeples(*self*, piezas, tipo_terreno)
+
+* Parámetros de entrada:
+    * tipo_terreno: *String*
+    * piezas: *Array* de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Parámetros de salida:
+    * jugadores: *Array* de [_Jugadores_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador)
+
+* Descripción: Método que devuelve el/los jugadores que más meeples tienen en una lista de piezas que se le pasa. Si hay más de un jugador con meeples en esa pieza, nos quedamos con el que mas tenga comprobando la frecuencia con la que aparecen los nombres.
+
+### .buscar_caminos_cerrados(*self*, pieza)
+
+* Parámetros de entrada:
+    * pieza: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Parámetros de salida:
+    * caminos: *Array* de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Descripcion: Busca si la pieza pasada participa en un camino ya cerrado, y se devuelven estos caminos con las piezas ordenadas por sus coordenadas.
+
+### .comprobar_cierre_camino(*self*)
+
+* Descripcion: Comprueba si algún camino se ha cerrado y suma su puntuación al jugador con más meeples en él.
 
 
 #Clase "Jugador"
