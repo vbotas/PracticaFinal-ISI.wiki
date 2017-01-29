@@ -1,10 +1,10 @@
 # Información general
 
-El programa está formado por 3 clases distintas que representan todos los elementos del Carcassonne:
+El programa está formado por tres clases distintas que representan todos los elementos del Carcassonne:
 
-- Partida
-- Jugador
-- Pieza_terreno
+* Partida
+* Jugador
+* Pieza_terreno
 
 Cada una de estas clases tienen una serie de métodos y atributos necesarios para "simular" una partida real, que se pueden ver a continuación.
 
@@ -17,31 +17,45 @@ Clase para representar una partida real.
 
 ### .turno
 
+Tipo: _int_
+
 Turno de la partida.
 
 ### .jugadores
 
-Lista con elementos de la clase [Jugador](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador), correspondiente a todos los jugadores de la partida.
+Tipo: Array de [_Jugadores_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador)
+
+Corresponde a todos los jugadores de la partida.
 
 ### .baraja
 
-Lista con elementos de la clase [Pieza_terreno](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno). Almacena todas las piezas de terreno que aún se pueden jugar, es decir, todas aquellas que aún no se han añadido al tablero.
+Tipo: Array de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+Almacena todas las piezas de terreno que aún se pueden jugar, es decir, todas aquellas que aún no se han añadido al tablero.
 
 ### .tablero
 
-Lista con elementos de la clase [Pieza_terreno](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno). Almacena todas las piezas de terreno que ya se han jugado.
+Tipo: Array de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+Almacena todas las piezas de terreno que ya se han jugado.
 
 ### .caminos_encontrados
+
+Tipo: Array de array de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
 
 Lista con todos los caminos que ya se han cerrado. Cada camino es una lista de elementos de la clase [Pieza_terreno](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno).
 
 ### .monasterios_encontrados
 
-Lista con todas las piezas de monasterio que ya se han cerrado. Cada pieza de monasterio es un elemento de la clase [Pieza_terreno](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno).
+Tipo: Array de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+Lista con todas las piezas de monasterio que ya se han cerrado.
 
 ### .lista_turnos
 
-Lista con elementos de la clase [Jugador](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador). Representa el jugador que debe jugar en cada turno de la partida.
+Tipo: Array de [_Jugadores_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador)
+
+Representa el jugador que debe jugar en cada turno de la partida.
 
 ## Métodos
 
@@ -78,9 +92,25 @@ Clase para representar a cada jugador.
 
 ## Atributos
 
-- __nombre__: Nombre del jugador.
-- __meeples__: Número de meeples que puede utilizar el jugador.
-- __puntuacion__: Número de puntos que ha obtenido el jugador.
+### .nombre
+
+Tipo: _string_
+
+Nombre del jugador. 
+
+### .meeples
+
+Tipo: _int_
+
+Número de meeples que puede utilizar el jugador. 
+
+
+### .puntuacion
+
+Tipo: _int_
+
+Número de puntos que ha obtenido el jugador. 
+
 
 ## Métodos
 
@@ -94,11 +124,57 @@ Clase para representar cada pieza de terreno que hay en el juego.
 
 ## Atributos
 
-- __tipo__: Tipo de la pieza. Cada tipo se diferencia del resto por los terrenos que lo forman.
-- __posicion__: Distribución de los terrenos en la pieza. Es una lista que almacena el tipo de terreno de las ocho divisiones de la pieza y del centro.
-- __coordenadas__: Ubicación de la pieza en el tablero. Es una lista de la forma [Coordenada X, Coordenada Y].
-- __meeples__: Posición del meeple ubicado en la pieza.
-- __jugador__: Jugador que ha colocado la pieza.
+### .tipo
+
+Tipo: _int_
+
+Tipo de la pieza. Cada tipo se diferencia del resto por los terrenos que lo forman. Tan sólo se da soporte a los tipos de pieza que van del 1 al 19.
+
+### .posicion
+
+Tipo: Array de _string_.
+
+Distribución de los terrenos en la pieza. Es una lista que almacena el tipo de terreno de las ocho divisiones de la pieza y del centro.
+
+La distribución de la lista es:
+
+``` python
+["Norte", "Noreste", "Este", "Sureste", "Sur", "Suroeste", "Oeste", "Noroeste", "Centro"]
+```
+
+### .coordenadas
+
+Tipo: Array de _int_
+
+Ubicación de la pieza en el tablero. Es una lista de la forma:
+
+``` python
+[CoordenadaX, CoordenadaY]
+```
+
+### .meeples
+
+Tipo: _int_
+
+Posición del meeple ubicado en la pieza. A continuación se incluyen los valores que puede tomar y la posición a la que correspondería de la pieza:
+
+* None: Ningún meeple colocado en la ficha.
+* 0: Norte
+* 1: Noreste
+* 2: Este
+* 3: Sureste
+* 4: Sur
+* 5: Suroeste
+* 6: Oeste
+* 7: Noroeste
+* 8: Centro
+
+### .jugador
+
+Tipo: [_Jugador_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador)
+
+Jugador que ha colocado la pieza.
+
 
 ## Métodos
 
