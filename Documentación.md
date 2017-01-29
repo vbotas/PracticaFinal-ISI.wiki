@@ -6,7 +6,7 @@ El programa está formado por 3 clases distintas que representan todos los eleme
 - Jugador
 - Pieza_terreno
 
-Cada una de estas clases tienen una serie de métodos y atributos necesarios para "simular" una partida real, que se verán a continuación:
+Cada una de estas clases tienen una serie de métodos y atributos necesarios para "simular" una partida real, que se pueden ver a continuación.
 
 
 # Clase "Partida"
@@ -15,11 +15,33 @@ Clase para representar una partida real.
 
 ## Atributos
 
-- __turno__: Turno de la partida.
-- __jugadores__: Lista con elementos de la clase _Jugador_. Se corresponde con todos los jugadores de la partida.
-- __baraja__: Lista con elementos de la clase _Pieza\_Terreno_. Almacena todas las piezas de terreno que aún se pueden jugar.
-- __tablero__: Lista con elementos de la clase _Pieza\_Terreno_. Almacena todas las piezas de terreno que aún no se han jugado.
-- __caminos\_encontrados__: Lista con todos los caminos que ya se han completado. Cada camino es una lista de piezas de terreno.
+### .turno
+
+Turno de la partida.
+
+### .jugadores
+
+Lista con elementos de la clase _Jugador_, correspondiente a todos los jugadores de la partida.
+
+### .baraja
+
+Lista con elementos de la clase _Pieza\_Terreno_. Almacena todas las piezas de terreno que aún se pueden jugar, es decir, todas aquellas que aún no se han añadido al tablero.
+
+### .tablero
+
+Lista con elementos de la clase _Pieza\_Terreno_. Almacena todas las piezas de terreno que ya se han jugado.
+
+### .caminos_encontrados
+
+Lista con todos los caminos que ya se han cerrado. Cada camino es una lista de elementos de la clase _Pieza\_Terreno_.
+
+### .monasterios_encontrados
+
+Lista con todas las piezas de monasterio que ya se han cerrado. Cada pieza de monasterio es un elemento de la clase _Pieza\_Terreno_.
+
+### .lista_turnos
+
+Lista con elementos de la clase _Jugador_. Representa el jugador que debe jugar en cada turno de la partida.
 
 ## Métodos
 
