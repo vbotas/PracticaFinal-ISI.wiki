@@ -2,9 +2,9 @@
 
 El programa está formado por tres clases distintas que representan todos los elementos del Carcassonne:
 
-* Partida
-* Jugador
-* Pieza_terreno
+* [Partoda](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-partida)
+* [Jugador](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugador)
+* [Pieza_terreno](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
 
 Cada una de estas clases tienen una serie de métodos y atributos necesarios para "simular" una partida real, que se pueden ver a continuación.
 
