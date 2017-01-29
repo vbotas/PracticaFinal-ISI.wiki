@@ -114,7 +114,7 @@ Número de puntos que ha obtenido el jugador.
 
 ## Métodos
 
-### .init(*self*, nombre)
+### .\_\_init\_\_(*self*, nombre)
 
 * Parámetros de entrada: 
    * nombre: _string_. Nombre que se le desea asignar al jugador.
@@ -192,7 +192,7 @@ Jugador que ha colocado la pieza.
 
 ## Métodos
 
-### .init(*self*, tipo)
+### .\_\_init\_\_(*self*, tipo)
 
 * Parámetros de entrada:
     * tipo: *int*. Tipo de la pieza.
