@@ -257,6 +257,10 @@ Representa el jugador que debe jugar en cada turno de la partida.
 
 * Descripcion: Comprueba si algún camino se ha cerrado y suma su puntuación al jugador con más meeples en él.
 
+### .comprobar_cierres(*self*)
+
+* Descripción: Comprueba si se han cerrado caminos, monasterios o castillos.
+
 
 #Clase "Jugador"
 
