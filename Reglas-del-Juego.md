@@ -19,8 +19,6 @@ Una vez colocada la pieza, el mismo jugador puede colocar uno de sus seguidores 
 * Un camino (un ladrón).
 * Una granja (un campesino).
 
-Sólo se puede colocar siempre que no haya ningún seguidor en el mismo castillo, granja o camino. Si ya existe un seguidor en esa zona (aunque no sea propio) no se podrá colocar ahí y se tendrá que buscar otra alternativa (o no poner ninguno).
-
 Un seguidor no puede ser movido de sitio, pero sí puede ser recuperado. Para conseguir puntos de manera inmediata y recuperar seguidores, se tienen que cerrar castillos y caminos, y rodear monasterios. Las granjas no permiten recuperar seguidores y solo dan puntos al final de la partida.
 
 Cada uno de los elementos proporcionan puntos en los siguientes casos:
@@ -28,13 +26,13 @@ Cada uno de los elementos proporcionan puntos en los siguientes casos:
 * Castillo: Cuando está totalmente rodeada por una muralla y no quede ningún hueco abierto. Si hay más de un caballero, los puntos los obtiene el jugador que más caballeros haya colocado. En caso de empate, los dos (o los que sean) reciben la totalidad de los puntos.
 * Camino: Cuando los segmentos de camino están conectados en ambos extremos con un segmento de ciudad, cruce o un monasterio. En el caso de que haya más de un ladrón se aplican las mismas reglas que en el castillo.
 * Claustro: Cuando la pieza de territorio está completamente rodeada por otras piezas de territorio.
-* Granja: Al final de la partida, el jugador con más seguidores en un prado (una zona cerrada que no se comunica con otras zonas) se lleva los puntos.
+* Granja: Al final de la partida, el jugador con más seguidores en un prado (una zona cerrada que no se comunica con otras zonas) se lleva los puntos. *En esta implementación se lleva los puntos quien mas seguidores tenga en granjas al final de la partida*
 
 En cada caso se obtiene la siguiente puntuación:
 
 * Castillo: 2 puntos por cada pieza de castillo y un punto adicional por cada escudo dentro del castillo.
 * Camino: 1 punto por cada pieza del camino.
 * Monasterio: 9 puntos y recuperamos al seguidor.
-* Granjas: 3 puntos por cada castillo cerrado que linde con el prado.
+* Granjas: 3 puntos por cada castillo cerrado que linde con el prado. *En esta implementación se lleva 10 puntos el/los jugador/es con más seguidores en granjas*
 
 Al final de la partida puede ocurrir que haya seguidores en caminos, castillos y monasterios inacabados. En cada caso, se anota 1 punto por pieza de castillo, camino o monasterio incompleto en el que se encuentre un seguidor.
