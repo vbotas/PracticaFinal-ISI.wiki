@@ -7,7 +7,7 @@ En esta página se describe el procedimiento en el que se deberían ejecutar los
 
 ## 1. Inicialización de la partida
 
-Para inicializar la partida bastará con utilizar el método `inicializar` de la clase `Partida`, pasándole únicamente como argumento una lista con los nombres de los jugadores. Tan sólo permite entre 2 y 4 jugadores, y un nombre no se puede repetir para varios jugadores. Devuelve una estructura de la clase `Partida`.
+Para inicializar la partida bastará con utilizar el método `inicializar` de la clase `Partida`, pasándole únicamente como argumento una lista con los nombres de los jugadores. Tan sólo permite entre 2 y 4 jugadores, y un nombre no se puede repetir para varios jugadores. Devuelve una estructura de la clase `Partida`. Más información de este método [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#inicializarself-nombres_jugadores).
 
 Un ejemplo de ejecución sería:
 
@@ -16,7 +16,6 @@ lista_nombres = ['Paco','Ana','Laura','Pepe']
 partida = Partida().inicializar(lista_nombres)
 ```
 
-Más información de este método [aquí](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#inicializarself-nombres_jugadores).
 ***
 
 ## 2. Desarrollo del juego
