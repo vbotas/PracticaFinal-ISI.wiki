@@ -33,6 +33,4 @@ En cada caso se obtiene la siguiente puntuación:
 * Castillo: 2 puntos por cada pieza de castillo y un punto adicional por cada escudo dentro del castillo.
 * Camino: 1 punto por cada pieza del camino.
 * Monasterio: 9 puntos y recuperamos al seguidor.
-* Granjas: 3 puntos por cada castillo cerrado que linde con el prado. *En esta implementación se lleva 10 puntos el/los jugador/es con más seguidores en granjas*
-
-Al final de la partida puede ocurrir que haya seguidores en caminos, castillos y monasterios inacabados. En cada caso, se anota 1 punto por pieza de castillo, camino o monasterio incompleto en el que se encuentre un seguidor.
+* Granjas: 3 puntos por cada castillo cerrado que linde con el prado. *En esta implementación se lleva 10 puntos el/los jugador/es con más seguidores en granjas*.
