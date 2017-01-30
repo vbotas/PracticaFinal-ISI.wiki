@@ -98,6 +98,12 @@ Representa el jugador que debe jugar en cada turno de la partida.
 
 * Descripcion: Método para incializar el tablero, se incializa con una única pieza que será de tipo "10", y que se situará en las coordenadas [0,0].
 
+### .asignar_turnos(*self*)
+
+* Parámetros de salida: *Array* de [_Jugadores_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-jugadores)
+
+* Descripcion: Crea un array de 72 posiciones correspondiente al jugador que le toca en cada turno.
+
 ### .inicializar(*self*, nombres_jugadores)
 
 * Parámetros de entrada: 
@@ -253,9 +259,20 @@ Representa el jugador que debe jugar en cada turno de la partida.
 
 * Descripcion: Busca si la pieza pasada participa en un camino ya cerrado, y se devuelven estos caminos con las piezas ordenadas por sus coordenadas.
 
+### .sumar_puntos_monasterio(*self*,piezas_monasterio)
+
+* Parámetros de entrada:
+    * *piezas_monasterio*: *Array* de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Descripcion: Suma los puntos en el caso de que se haya completado un monasterio que se pasa como argumento.
+
 ### .comprobar_cierre_camino(*self*)
 
 * Descripcion: Comprueba si algún camino se ha cerrado y suma su puntuación al jugador con más meeples en él.
+
+### .comprobar_cierre_granjas(*self*)
+
+* Descripcion: Busca el jugador o jugadores con mas meeples en granjas y les suma diez puntos.
 
 ### .comprobar_cierres(*self*)
 
