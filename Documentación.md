@@ -270,6 +270,42 @@ Representa el jugador que debe jugar en cada turno de la partida.
 
 * Descripcion: Comprueba si algún camino se ha cerrado y suma su puntuación al jugador con más meeples en él.
 
+### .es_castillo(*self*,pieza)
+
+* Parámetros de entrada:
+    * pieza: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Parámetros de salida:
+    * castillo : Boolean
+    * n_piezas:  *Longitud del Array* de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Descripcion: Comprueba si algún castillo se ha cerrado.
+
+### .buscar_castillos(*self*,pieza_inicio,pieza,piezas):
+
+* Parámetros de entrada:
+    * pieza_inicio: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+    * pieza: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+    * caminos: *Array* de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Parámetros de salida:
+    * pieza_inicio: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+    * pieza: [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+    * piezas: *Array* de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Descripcion: Método para buscar fichas con el terreno castillo consecutivas. LLama al método casos para hacer que sea recursivo.
+
+### puntuacion_castillos(*self*,piezas,castillo):
+
+* Parámetros de entrada:
+    * castillo: Boolean
+    * piezas: *Array* de [_Pieza\_terreno_](https://github.com/vbotas/PracticaFinal-ISI/wiki/Documentaci%C3%B3n#clase-pieza_terreno)
+
+* Parámetros de salida:
+    * untos: int
+
+* Descripcion: Método actualizar la puntuacion en los jugadores que cierran un castillo.
+
 ### .comprobar_cierre_granjas(*self*)
 
 * Descripcion: Busca el jugador o jugadores con mas meeples en granjas y les suma diez puntos.
